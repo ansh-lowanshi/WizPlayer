@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wiz_player/core/config/theme/app_colors.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_bloc.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_event.dart';
 import 'package:wiz_player/presentation/gettingstart/widgets/button.dart';
 import 'package:wiz_player/presentation/homepage/pages/base_page.dart';
 
@@ -12,20 +9,6 @@ class Gettingstarted extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        actions: [
-          Container(
-            padding: EdgeInsets.all(10),
-            child: IconButton(
-              onPressed: () {
-                context.read<ThemeBloc>().add(ToggleTheme());
-              },
-              icon: Icon(Icons.brightness_6),
-            ),
-          ),
-        ],
-      ),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 24),
         width: double.infinity,

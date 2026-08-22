@@ -4,8 +4,8 @@ import 'package:wiz_player/domain/entities/user_playlist_entity.dart';
 
 /// CRUD service for user-created playlists.
 /// Data layout in Hive:
-///   "user_playlists_index"  → List<String>  (ordered playlist IDs)
-///   "user_playlist_<id>"   → Map<String, dynamic>  (playlist JSON)
+///   `user_playlists_index`  → `List<String>`  (ordered playlist IDs)
+///   `user_playlist_<id>`   → `Map<String, dynamic>`  (playlist JSON)
 class UserPlaylistService {
   static const _indexKey = 'user_playlists_index';
   static const _prefix = 'user_playlist_';

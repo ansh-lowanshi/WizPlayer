@@ -12,29 +12,17 @@ import 'package:wiz_player/presentation/PlaylistTab/bloc/user_playlist_state.dar
 class AddToPlaylistButton extends StatelessWidget {
   final String songId;
   final double size;
+  final Color? color;
 
   const AddToPlaylistButton({
     super.key,
     required this.songId,
     this.size = 22,
+    this.color,
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _showSheet(context),
-      child: Icon(
-        Icons.playlist_add_rounded,
-        size: size,
-        color: Theme.of(context).brightness == Brightness.dark
-            ? Colors.white54
-            : Colors.black38,
-      ),
-    );
-  }
-
-  void _showSheet(BuildContext rootContext) {
+  /// Static helper method to show the Add to Playlist bottom sheet directly.
+  static void showSheet(BuildContext rootContext, String songId) {
     showModalBottomSheet(
       context: rootContext,
       isScrollControlled: true,
@@ -51,6 +39,22 @@ class AddToPlaylistButton extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => showSheet(context, songId),
+      child: Icon(
+        Icons.playlist_add_rounded,
+        size: size,
+        color: color ??
+            (Theme.of(context).brightness == Brightness.dark
+                ? Colors.white54
+                : Colors.black38),
+      ),
     );
   }
 }
@@ -142,7 +146,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.grey.withOpacity(0.4),
+                    color: Colors.grey.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -175,7 +179,7 @@ class _AddToPlaylistSheetState extends State<_AddToPlaylistSheet> {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.12),
+                      color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(Icons.add_rounded,

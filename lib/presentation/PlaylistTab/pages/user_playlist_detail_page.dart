@@ -156,7 +156,7 @@ class _UserPlaylistDetailPageState extends State<UserPlaylistDetailPage> {
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [grad[0].withOpacity(0.6), grad[1].withOpacity(0.3)],
+              colors: [grad[0].withValues(alpha: 0.6), grad[1].withValues(alpha: 0.3)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -166,8 +166,8 @@ class _UserPlaylistDetailPageState extends State<UserPlaylistDetailPage> {
           filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
           child: Container(
             color: isDark
-                ? Colors.black.withOpacity(0.55)
-                : Colors.white.withOpacity(0.45),
+                ? Colors.black.withValues(alpha: 0.55)
+                : Colors.white.withValues(alpha: 0.45),
           ),
         ),
 
@@ -193,7 +193,7 @@ class _UserPlaylistDetailPageState extends State<UserPlaylistDetailPage> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: grad[0].withOpacity(0.45),
+                            color: grad[0].withValues(alpha: 0.45),
                             blurRadius: 24,
                             offset: const Offset(0, 8),
                           ),
@@ -342,10 +342,10 @@ class _SongTile extends StatelessWidget {
           width: 48,
           height: 48,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
+          errorBuilder: (context, _, _) => Container(
             width: 48,
             height: 48,
-            color: AppColors.primary.withOpacity(0.2),
+            color: AppColors.primary.withValues(alpha: 0.2),
             child: const Icon(Icons.music_note_rounded,
                 color: AppColors.primary, size: 24),
           ),
@@ -375,7 +375,7 @@ class _SongTile extends StatelessWidget {
           IconButton(
             icon: Icon(
               Icons.remove_circle_outline_rounded,
-              color: AppColors.pink.withOpacity(0.7),
+              color: AppColors.pink.withValues(alpha: 0.7),
               size: 22,
             ),
             onPressed: () {

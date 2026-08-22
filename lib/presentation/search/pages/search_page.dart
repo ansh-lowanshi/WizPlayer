@@ -6,8 +6,6 @@ import 'package:hive/hive.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:wiz_player/common/appnavigation/app_navigation.dart';
 import 'package:wiz_player/core/config/theme/app_colors.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_bloc.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_event.dart';
 import 'package:wiz_player/core/utils/text_utils.dart';
 import 'package:wiz_player/domain/entities/album_entity.dart';
 import 'package:wiz_player/domain/entities/artist_entity.dart';
@@ -23,7 +21,6 @@ import 'package:wiz_player/presentation/artistDetailPage/bloc/artist_detail_bloc
 import 'package:wiz_player/presentation/artistDetailPage/pages/artist_detail_page.dart';
 import 'package:wiz_player/presentation/playerPage/bloc/player_bloc.dart';
 import 'package:wiz_player/presentation/playerPage/bloc/player_event.dart';
-import 'package:wiz_player/presentation/playerPage/widgets/mini_player.dart';
 import 'package:wiz_player/presentation/playlistDetailPage.dart/bloc/playlist_detail_bloc.dart';
 import 'package:wiz_player/presentation/playlistDetailPage.dart/pages/playlist_detail_page.dart';
 import 'package:wiz_player/common/widgets/add_to_playlist_button.dart';
@@ -219,17 +216,19 @@ class _SearchPageState extends State<SearchPage> {
         children: [
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 10.0,
+              ),
               child: Column(
                 children: [
-                  // ── REDESIGNED SEARCH INPUT BAR ──────────────────
                   Container(
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(
                           color: isDark
-                              ? Colors.black.withOpacity(0.3)
-                              : AppColors.primary.withOpacity(0.08),
+                              ? Colors.black.withValues(alpha: 0.3)
+                              : AppColors.primary.withValues(alpha: 0.08),
                           blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
@@ -273,8 +272,8 @@ class _SearchPageState extends State<SearchPage> {
                             : null,
                         filled: true,
                         fillColor: isDark
-                            ? AppColors.darkgrey.withOpacity(0.6)
-                            : AppColors.grey.withOpacity(0.12),
+                            ? AppColors.darkgrey.withValues(alpha: 0.6)
+                            : AppColors.grey.withValues(alpha: 0.12),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 20,
                           vertical: 16,
@@ -335,8 +334,8 @@ class _SearchPageState extends State<SearchPage> {
                             },
                             selectedColor: AppColors.primary,
                             backgroundColor: isDark
-                                ? Colors.white.withOpacity(0.06)
-                                : Colors.black.withOpacity(0.04),
+                                ? Colors.white.withValues(alpha: 0.06)
+                                : Colors.black.withValues(alpha: 0.04),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20),
                               side: BorderSide(
@@ -576,7 +575,7 @@ class _SearchPageState extends State<SearchPage> {
           width: 50,
           height: 50,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
+          errorBuilder: (context, _, _) => Container(
             width: 50,
             height: 50,
             color: Colors.grey[800],
@@ -603,11 +602,6 @@ class _SearchPageState extends State<SearchPage> {
           AddToPlaylistButton(songId: id, size: 20),
           const SizedBox(width: 4),
           FavoriteButton(songId: id, size: 20),
-          const SizedBox(width: 4),
-          Icon(
-            Icons.play_arrow_rounded,
-            color: AppColors.primary.withOpacity(0.6),
-          ),
         ],
       ),
     );
@@ -655,7 +649,7 @@ class _SearchPageState extends State<SearchPage> {
                   decoration: BoxDecoration(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? AppColors.darkgrey
-                        : AppColors.grey.withOpacity(0.2),
+                        : AppColors.grey.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -675,8 +669,8 @@ class _SearchPageState extends State<SearchPage> {
                             fontSize: 13,
                             color:
                                 Theme.of(context).brightness == Brightness.dark
-                                ? Colors.white.withOpacity(0.9)
-                                : Colors.black.withOpacity(0.8),
+                                ? Colors.white.withValues(alpha: 0.9)
+                                : Colors.black.withValues(alpha: 0.8),
                           ),
                         ),
                       ),
@@ -717,14 +711,14 @@ class _SearchPageState extends State<SearchPage> {
               borderRadius: BorderRadius.circular(20),
               gradient: LinearGradient(
                 colors: [
-                  AppColors.primary.withOpacity(0.15),
-                  AppColors.blue.withOpacity(0.05),
+                  AppColors.primary.withValues(alpha: 0.15),
+                  AppColors.blue.withValues(alpha: 0.05),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               border: Border.all(
-                color: AppColors.primary.withOpacity(0.2),
+                color: AppColors.primary.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -737,7 +731,7 @@ class _SearchPageState extends State<SearchPage> {
                     width: 75,
                     height: 75,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (context, _, _) => Container(
                       width: 75,
                       height: 75,
                       color: Colors.grey[800],
@@ -759,7 +753,7 @@ class _SearchPageState extends State<SearchPage> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.2),
+                          color: AppColors.primary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text(
@@ -797,20 +791,6 @@ class _SearchPageState extends State<SearchPage> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.play_arrow_rounded,
-                    color: Colors.white,
-                    size: 28,
-                  ),
-                ),
               ],
             ),
           ),
@@ -830,7 +810,7 @@ class _SearchPageState extends State<SearchPage> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.12),
+              color: AppColors.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Row(
@@ -906,7 +886,10 @@ class _SearchPageState extends State<SearchPage> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: LinearGradient(
-                            colors: [ringColor, ringColor.withOpacity(0.4)],
+                            colors: [
+                              ringColor,
+                              ringColor.withValues(alpha: 0.4),
+                            ],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
@@ -977,7 +960,7 @@ class _SearchPageState extends State<SearchPage> {
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.18),
+                              color: Colors.black.withValues(alpha: 0.18),
                               blurRadius: 8,
                               offset: const Offset(0, 4),
                             ),
@@ -990,7 +973,7 @@ class _SearchPageState extends State<SearchPage> {
                             width: 105,
                             height: 105,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (context, _, _) => Container(
                               width: 105,
                               height: 105,
                               color: Colors.grey[800],
@@ -1080,7 +1063,7 @@ class _SearchPageState extends State<SearchPage> {
                           borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.18),
+                              color: Colors.black.withValues(alpha: 0.18),
                               blurRadius: 8,
                               offset: const Offset(0, 4),
                             ),
@@ -1093,7 +1076,7 @@ class _SearchPageState extends State<SearchPage> {
                             width: 105,
                             height: 105,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
+                            errorBuilder: (context, _, _) => Container(
                               width: 105,
                               height: 105,
                               color: Colors.grey[800],
@@ -1156,8 +1139,8 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             decoration: BoxDecoration(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.white.withOpacity(0.03)
-                  : Colors.black.withOpacity(0.02),
+                  ? Colors.white.withValues(alpha: 0.03)
+                  : Colors.black.withValues(alpha: 0.02),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -1221,12 +1204,6 @@ class _SearchPageState extends State<SearchPage> {
                 const SizedBox(width: 4),
                 FavoriteButton(songId: song.id, size: 20),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.play_arrow_rounded,
-                  color: AppColors.primary.withOpacity(0.8),
-                  size: 20,
-                ),
-                const SizedBox(width: 4),
               ],
             ),
           ),
@@ -1273,13 +1250,13 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.darkgrey.withOpacity(0.25)
-                  : AppColors.grey.withOpacity(0.08),
+                  ? AppColors.darkgrey.withValues(alpha: 0.25)
+                  : AppColors.grey.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
                 color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white.withOpacity(0.05)
-                    : Colors.black.withOpacity(0.04),
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : Colors.black.withValues(alpha: 0.04),
                 width: 1,
               ),
             ),
@@ -1291,7 +1268,7 @@ class _SearchPageState extends State<SearchPage> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
-                      colors: [ringColor, ringColor.withOpacity(0.4)],
+                      colors: [ringColor, ringColor.withValues(alpha: 0.4)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -1346,13 +1323,13 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.darkgrey.withOpacity(0.25)
-                  : AppColors.grey.withOpacity(0.08),
+                  ? AppColors.darkgrey.withValues(alpha: 0.25)
+                  : AppColors.grey.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white.withOpacity(0.05)
-                    : Colors.black.withOpacity(0.04),
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : Colors.black.withValues(alpha: 0.04),
                 width: 1,
               ),
             ),
@@ -1365,7 +1342,7 @@ class _SearchPageState extends State<SearchPage> {
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.15),
+                          color: Colors.black.withValues(alpha: 0.15),
                           blurRadius: 8,
                           offset: const Offset(0, 4),
                         ),
@@ -1376,7 +1353,7 @@ class _SearchPageState extends State<SearchPage> {
                       child: Image.network(
                         album.imageUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (context, _, _) => Container(
                           color: Colors.grey[800],
                           child: const Icon(
                             Icons.album,
@@ -1452,13 +1429,13 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? AppColors.darkgrey.withOpacity(0.25)
-                  : AppColors.grey.withOpacity(0.08),
+                  ? AppColors.darkgrey.withValues(alpha: 0.25)
+                  : AppColors.grey.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white.withOpacity(0.05)
-                    : Colors.black.withOpacity(0.04),
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : Colors.black.withValues(alpha: 0.04),
                 width: 1,
               ),
             ),
@@ -1471,7 +1448,7 @@ class _SearchPageState extends State<SearchPage> {
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.15),
+                          color: Colors.black.withValues(alpha: 0.15),
                           blurRadius: 8,
                           offset: const Offset(0, 4),
                         ),
@@ -1482,7 +1459,7 @@ class _SearchPageState extends State<SearchPage> {
                       child: Image.network(
                         playlist.imageUrl,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (context, _, _) => Container(
                           color: Colors.grey[800],
                           child: const Icon(
                             Icons.playlist_play,
@@ -1529,7 +1506,7 @@ class _SearchPageState extends State<SearchPage> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.pink.withOpacity(0.1),
+                color: AppColors.pink.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -1634,7 +1611,7 @@ Widget buildSafeArtistImage(String url, {double size = 65}) {
       shape: BoxShape.circle,
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.1),
+          color: Colors.black.withValues(alpha: 0.1),
           blurRadius: 6,
           offset: const Offset(0, 3),
         ),
@@ -1644,7 +1621,7 @@ Widget buildSafeArtistImage(String url, {double size = 65}) {
       child: Image.network(
         url,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) {
+        errorBuilder: (context, _, _) {
           return Container(
             color: Colors.grey[300],
             child: Icon(
@@ -1687,7 +1664,7 @@ class MoodCard extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: colors.first.withOpacity(0.3),
+              color: colors.first.withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -1704,7 +1681,7 @@ class MoodCard extends StatelessWidget {
                 child: Icon(
                   icon,
                   size: 80,
-                  color: Colors.white.withOpacity(0.18),
+                  color: Colors.white.withValues(alpha: 0.18),
                 ),
               ),
             ),

@@ -30,9 +30,11 @@ class _MostPlayedRowState extends State<MostPlayedRow> {
   void initState() {
     super.initState();
     _loadSongs();
-    _subscription = Hive.box('app_storage').watch(key: FrequentPlayedService.key).listen((_) {
-      _loadSongs();
-    });
+    _subscription = Hive.box('app_storage')
+        .watch(key: FrequentPlayedService.key)
+        .listen((_) {
+          _loadSongs();
+        });
   }
 
   @override
@@ -103,7 +105,10 @@ class _MostPlayedRowState extends State<MostPlayedRow> {
     return Column(
       children: List.generate(songs.length, (index) {
         final song = songs[index];
-        final rankColor = rankColors[index < rankColors.length ? index : rankColors.length - 1];
+        final rankColor =
+            rankColors[index < rankColors.length
+                ? index
+                : rankColors.length - 1];
         final rank = index + 1;
 
         return GestureDetector(
@@ -117,18 +122,18 @@ class _MostPlayedRowState extends State<MostPlayedRow> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
               color: isDark
-                  ? AppColors.darkgrey.withOpacity(0.55)
-                  : Colors.white.withOpacity(0.8),
+                  ? AppColors.darkgrey.withValues(alpha: 0.55)
+                  : Colors.white.withValues(alpha: 0.8),
               boxShadow: [
                 BoxShadow(
-                  color: rankColor.withOpacity(index < 3 ? 0.18 : 0.08),
+                  color: rankColor.withValues(alpha: index < 3 ? 0.18 : 0.08),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
               ],
               border: Border.all(
                 color: index < 3
-                    ? rankColor.withOpacity(0.35)
+                    ? rankColor.withValues(alpha: 0.35)
                     : Colors.transparent,
                 width: 1,
               ),
@@ -140,9 +145,12 @@ class _MostPlayedRowState extends State<MostPlayedRow> {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: rankColor.withOpacity(0.15),
+                    color: rankColor.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
-                    border: Border.all(color: rankColor.withOpacity(0.6), width: 1.5),
+                    border: Border.all(
+                      color: rankColor.withValues(alpha: 0.6),
+                      width: 1.5,
+                    ),
                   ),
                   child: Center(
                     child: rank <= 3
@@ -174,10 +182,10 @@ class _MostPlayedRowState extends State<MostPlayedRow> {
                     width: 48,
                     height: 48,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (context, _, _) => Container(
                       width: 48,
                       height: 48,
-                      color: rankColor.withOpacity(0.2),
+                      color: rankColor.withValues(alpha: 0.2),
                       child: Icon(Icons.music_note, color: rankColor, size: 24),
                     ),
                   ),
@@ -245,8 +253,8 @@ class _EmptyMostPlayed extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: isDark
-            ? AppColors.darkgrey.withOpacity(0.5)
-            : AppColors.grey.withOpacity(0.15),
+            ? AppColors.darkgrey.withValues(alpha: 0.5)
+            : AppColors.grey.withValues(alpha: 0.15),
       ),
       child: Center(
         child: Column(
@@ -254,7 +262,7 @@ class _EmptyMostPlayed extends StatelessWidget {
           children: [
             Icon(
               Icons.bar_chart_rounded,
-              color: AppColors.primary.withOpacity(0.5),
+              color: AppColors.primary.withValues(alpha: 0.5),
               size: 32,
             ),
             const SizedBox(height: 6),

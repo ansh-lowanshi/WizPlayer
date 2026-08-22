@@ -71,8 +71,8 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                     filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
                     child: Container(
                       color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.black.withOpacity(0.5)
-                          : Colors.white.withOpacity(0.5),
+                          ? Colors.black.withValues(alpha: 0.5)
+                          : Colors.white.withValues(alpha: 0.5),
                     ),
                   ),
 
@@ -234,8 +234,8 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                                         ? AppColors.primary
                                         : Theme.of(context).brightness ==
                                               Brightness.dark
-                                        ? Colors.white.withOpacity(0.2)
-                                        : Colors.black.withOpacity(0.2),
+                                        ? Colors.white.withValues(alpha: 0.2)
+                                        : Colors.black.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),

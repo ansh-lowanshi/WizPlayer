@@ -2,6 +2,8 @@ import 'package:wiz_player/domain/entities/song_entity.dart';
 
 enum SuggestionStatus { idle, loading, loaded }
 
+enum PlayerRepeatMode { off, all, one }
+
 class PlayerState {
   final bool isLoading;
   final SongEntity? song;
@@ -12,6 +14,8 @@ class PlayerState {
   final List<SongEntity> queue;
   final int currentIndex;
   final SuggestionStatus suggestionStatus;
+  final bool isShuffle;
+  final PlayerRepeatMode repeatMode;
 
   PlayerState({
     this.isLoading = false,
@@ -23,6 +27,8 @@ class PlayerState {
     this.queue = const [],
     this.currentIndex = 0,
     this.suggestionStatus = SuggestionStatus.idle,
+    this.isShuffle = false,
+    this.repeatMode = PlayerRepeatMode.off,
   });
 
   PlayerState copyWith({
@@ -35,6 +41,8 @@ class PlayerState {
     List<SongEntity>? queue,
     int? currentIndex,
     SuggestionStatus? suggestionStatus,
+    bool? isShuffle,
+    PlayerRepeatMode? repeatMode,
   }) {
     return PlayerState(
       isLoading: isLoading ?? this.isLoading,
@@ -46,6 +54,8 @@ class PlayerState {
       queue: queue ?? this.queue,
       currentIndex: currentIndex ?? this.currentIndex,
       suggestionStatus: suggestionStatus ?? this.suggestionStatus,
+      isShuffle: isShuffle ?? this.isShuffle,
+      repeatMode: repeatMode ?? this.repeatMode,
     );
   }
 }

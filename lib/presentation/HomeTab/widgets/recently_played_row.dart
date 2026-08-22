@@ -35,9 +35,11 @@ class _RecentlyPlayedRowState extends State<RecentlyPlayedRow> {
   void initState() {
     super.initState();
     _loadSongs();
-    _subscription = Hive.box('app_storage').watch(key: RecentlyPlayedService.key).listen((_) {
-      _loadSongs();
-    });
+    _subscription = Hive.box('app_storage')
+        .watch(key: RecentlyPlayedService.key)
+        .listen((_) {
+          _loadSongs();
+        });
   }
 
   @override
@@ -138,7 +140,7 @@ class _RecentlyPlayedRowState extends State<RecentlyPlayedRow> {
                       width: 78,
                       height: 78,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (context, _, _) => Container(
                         width: 78,
                         height: 78,
                         color: AppColors.pink.withValues(alpha: 0.2),
@@ -155,7 +157,9 @@ class _RecentlyPlayedRowState extends State<RecentlyPlayedRow> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 8),
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,

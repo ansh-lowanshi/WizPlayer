@@ -30,9 +30,11 @@ class _ForYouRowState extends State<ForYouRow> {
   void initState() {
     super.initState();
     _loadSongs();
-    _subscription = Hive.box('app_storage').watch(key: FrequentPlayedService.key).listen((_) {
-      _loadSongs();
-    });
+    _subscription = Hive.box('app_storage')
+        .watch(key: FrequentPlayedService.key)
+        .listen((_) {
+          _loadSongs();
+        });
   }
 
   @override
@@ -120,7 +122,7 @@ class _ForYouRowState extends State<ForYouRow> {
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: [
                   BoxShadow(
-                    color: accent.withOpacity(0.25),
+                    color: accent.withValues(alpha: 0.25),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
@@ -135,8 +137,8 @@ class _ForYouRowState extends State<ForYouRow> {
                     Image.network(
                       song.imageUrl,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: accent.withOpacity(0.2),
+                      errorBuilder: (context, _, _) => Container(
+                        color: accent.withValues(alpha: 0.2),
                         child: Icon(Icons.music_note, color: accent, size: 48),
                       ),
                     ),
@@ -149,7 +151,7 @@ class _ForYouRowState extends State<ForYouRow> {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Colors.black.withOpacity(0.75),
+                            Colors.black.withValues(alpha: 0.75),
                           ],
                           stops: const [0.45, 1.0],
                         ),
@@ -175,7 +177,7 @@ class _ForYouRowState extends State<ForYouRow> {
                       child: Container(
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
-                          color: accent.withOpacity(0.85),
+                          color: accent.withValues(alpha: 0.85),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -211,7 +213,7 @@ class _ForYouRowState extends State<ForYouRow> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.75),
+                              color: Colors.white.withValues(alpha: 0.75),
                               fontSize: 11,
                             ),
                           ),
@@ -239,8 +241,8 @@ class _EmptyForYou extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: isDark
-            ? AppColors.darkgrey.withOpacity(0.5)
-            : AppColors.grey.withOpacity(0.15),
+            ? AppColors.darkgrey.withValues(alpha: 0.5)
+            : AppColors.grey.withValues(alpha: 0.15),
       ),
       child: Center(
         child: Column(
@@ -248,7 +250,7 @@ class _EmptyForYou extends StatelessWidget {
           children: [
             Icon(
               Icons.headphones_rounded,
-              color: AppColors.primary.withOpacity(0.5),
+              color: AppColors.primary.withValues(alpha: 0.5),
               size: 36,
             ),
             const SizedBox(height: 8),

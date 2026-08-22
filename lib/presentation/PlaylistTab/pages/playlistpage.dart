@@ -186,15 +186,15 @@ class _PlaylistPageState extends State<PlaylistPage> {
               shape: BoxShape.circle,
               gradient: LinearGradient(
                 colors: [
-                  AppColors.primary.withOpacity(0.18),
-                  AppColors.blue.withOpacity(0.12),
+                  AppColors.primary.withValues(alpha: 0.18),
+                  AppColors.blue.withValues(alpha: 0.12),
                 ],
               ),
             ),
             child: Icon(
               Icons.queue_music_rounded,
               size: 52,
-              color: AppColors.primary.withOpacity(0.7),
+              color: AppColors.primary.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: 24),
@@ -250,7 +250,7 @@ class _PlaylistPageState extends State<PlaylistPage> {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.15),
+                    color: AppColors.primary.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(
@@ -285,10 +285,10 @@ class _PlaylistPageState extends State<PlaylistPage> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.12),
+                      color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: AppColors.primary.withOpacity(0.55),
+                        color: AppColors.primary.withValues(alpha: 0.55),
                         width: 1.4,
                       ),
                     ),
@@ -382,11 +382,11 @@ class _PlaylistCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
           color: isDark
-              ? AppColors.darkgrey.withOpacity(0.7)
-              : Colors.white.withOpacity(0.95),
+              ? AppColors.darkgrey.withValues(alpha: 0.7)
+              : Colors.white.withValues(alpha: 0.95),
           boxShadow: [
             BoxShadow(
-              color: grad[0].withOpacity(0.18),
+              color: grad[0].withValues(alpha: 0.18),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -414,7 +414,7 @@ class _PlaylistCard extends StatelessWidget {
                         child: Icon(
                           Icons.queue_music_rounded,
                           size: 60,
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                         ),
                       ),
                       Positioned(
@@ -424,7 +424,7 @@ class _PlaylistCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.35),
+                            color: Colors.black.withValues(alpha: 0.35),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
@@ -491,7 +491,7 @@ class _PlaylistCard extends StatelessWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.4),
+                color: Colors.grey.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

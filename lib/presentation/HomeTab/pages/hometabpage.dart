@@ -10,6 +10,7 @@ import 'package:wiz_player/presentation/HomeTab/widgets/for_you_row.dart';
 import 'package:wiz_player/presentation/HomeTab/widgets/most_played_row.dart';
 import 'package:wiz_player/presentation/HomeTab/widgets/recently_played_row.dart';
 
+/// Main home tab page containing sections for recommendations, history, most played, and artists.
 class HomeTabPage extends StatefulWidget {
   const HomeTabPage({super.key});
 
@@ -28,8 +29,6 @@ class _HomeTabPageState extends State<HomeTabPage> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return SafeArea(
       child: RefreshIndicator(
         onRefresh: _refreshHome,
@@ -135,7 +134,7 @@ class _SectionHeader extends StatelessWidget {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: iconColor.withOpacity(0.15),
+            color: iconColor.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(icon, color: iconColor, size: 20),
@@ -172,10 +171,10 @@ class _SectionHeader extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.12),
+              color: AppColors.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Row(
+            child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
@@ -186,7 +185,7 @@ class _SectionHeader extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(width: 3),
+                SizedBox(width: 3),
                 Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 10,

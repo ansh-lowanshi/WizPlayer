@@ -65,8 +65,9 @@ class _FavouritePageState extends State<FavouritePage> {
 
     // Nothing actually changed
     if (_loadedIds.length == favoriteIds.length &&
-        _loadedIds.containsAll(favoriteIds))
+        _loadedIds.containsAll(favoriteIds)) {
       return;
+    }
 
     final added = favoriteIds.difference(_loadedIds);
     final removed = _loadedIds.difference(favoriteIds);
@@ -128,7 +129,7 @@ class _FavouritePageState extends State<FavouritePage> {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.pink.withOpacity(0.15),
+                  color: AppColors.pink.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
@@ -173,10 +174,10 @@ class _FavouritePageState extends State<FavouritePage> {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.12),
+                      color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: AppColors.primary.withOpacity(0.55),
+                        color: AppColors.primary.withValues(alpha: 0.55),
                         width: 1.4,
                       ),
                     ),
@@ -237,12 +238,12 @@ class _FavouritePageState extends State<FavouritePage> {
             width: 90,
             height: 90,
             decoration: BoxDecoration(
-              color: AppColors.pink.withOpacity(0.12),
+              color: AppColors.pink.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.favorite_border_rounded,
-              color: AppColors.pink.withOpacity(0.5),
+              color: AppColors.pink.withValues(alpha: 0.5),
               size: 44,
             ),
           ),
@@ -298,19 +299,19 @@ class _FavSongTile extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: isDark
-              ? AppColors.darkgrey.withOpacity(0.6)
-              : Colors.white.withOpacity(0.9),
+              ? AppColors.darkgrey.withValues(alpha: 0.6)
+              : Colors.white.withValues(alpha: 0.9),
           boxShadow: [
             BoxShadow(
-              color: AppColors.pink.withOpacity(0.08),
+              color: AppColors.pink.withValues(alpha: 0.08),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
           ],
           border: Border.all(
             color: isDark
-                ? Colors.white.withOpacity(0.06)
-                : Colors.black.withOpacity(0.04),
+                ? Colors.white.withValues(alpha: 0.06)
+                : Colors.black.withValues(alpha: 0.04),
           ),
         ),
         child: Row(
@@ -323,10 +324,10 @@ class _FavSongTile extends StatelessWidget {
                 width: 52,
                 height: 52,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
+                errorBuilder: (context, _, _) => Container(
                   width: 52,
                   height: 52,
-                  color: AppColors.pink.withOpacity(0.2),
+                  color: AppColors.pink.withValues(alpha: 0.2),
                   child: const Icon(
                     Icons.music_note_rounded,
                     color: AppColors.pink,

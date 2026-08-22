@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── access_codes ────────────────────────────────────────────────────────
+    // App reads to validate. App can only flip used=false → used=true.
+    // Only dashboard (no auth = web) can create new codes.
+    match /access_codes/{code} {
+      allow read: if true;
+      allow update: if request.resource.data.used == true
+                    && resource.data.used == false
+                    && request.resource.data.keys().hasAll(['used','usedBy','usedAt']);
+      allow create: if true;   // dashboard creates codes
+      allow delete: if true;   // dashboard deletes codes
+    }
+
+    // ── users ────────────────────────────────────────────────────────────────
+    // Any client can create/update its own user doc.
+    // Required fields validated on create.
+    match /users/{uid} {
+      allow read: if true;
+      allow create: if request.resource.data.keys()
+                        .hasAll(['uid','name','createdAt','lastActive',
+                                 'totalMinutes','totalSongsPlayed'])
+                    && request.resource.data.totalSongsPlayed is int
+                    && request.resource.data.totalMinutes is number;
+      allow update: if request.resource.data.keys()
+                        .hasAny(['lastActive','totalMinutes','totalSongsPlayed']);
+      allow delete: if true;   // dashboard deletes users
+    }
+
+    // ── song_history ─────────────────────────────────────────────────────────
+    // Write-only from clients. Required fields enforced.
+    match /song_history/{docId} {
+      allow create: if request.resource.data.keys()
+                        .hasAll(['uid','songId','title','playedAt','duration','playedSeconds'])
+                    && request.resource.data.duration is int
+                    && request.resource.data.duration > 0
+                    && request.resource.data.playedSeconds is int;
+      allow read: if true;    // dashboard reads for reports
+      allow update, delete: if false;
+    }
+
+    // ── song_stats ───────────────────────────────────────────────────────────
+    match /song_stats/{songId} {
+      allow read, write: if true;
+    }
+
+    // ── artist_stats ─────────────────────────────────────────────────────────
+    match /artist_stats/{artistId} {
+      allow read, write: if true;
+    }
+
+    // ── daily_stats ──────────────────────────────────────────────────────────
+    match /daily_stats/{day} {
+      allow read, write: if true;
+    }
+
+    // ── weekly_stats ─────────────────────────────────────────────────────────
+    match /weekly_stats/{week} {
+      allow read, write: if true;
+    }
+
+    // ── analytics/overview ───────────────────────────────────────────────────
+    match /analytics/{docId} {
+      allow read, write: if true;
+    }
+
+    // ── live_activity ────────────────────────────────────────────────────────
+    // Clients write their own uid doc; dashboard reads all.
+    match /live_activity/{uid} {
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+    // ── admin ────────────────────────────────────────────────────────────────
+    // Read-only for everyone so the app can verify the PIN on the client side.
+    match /admin/config {
+      allow read: if true;
+      allow write: if false; // Only edit via Firebase Console
+    }
+  }
+}

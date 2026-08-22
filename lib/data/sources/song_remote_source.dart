@@ -3,7 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
 class SongRemoteSource {
-  static final String _baseUrl = dotenv.env['MUSIC_API_BASE_URL'] ?? 'https://saavn.sumit.co';
+  static final String _baseUrl = dotenv.env['MUSIC_API_BASE_URL'] ?? '';
 
   Future<List<dynamic>> searchSongs(String query, {int? limit}) async {
     final finalLimit = limit ?? 10;
@@ -57,7 +57,11 @@ class SongRemoteSource {
     String songName,
     String artist,
   ) async {
-    const String backendUrl = 'https://wiz-player-backend.onrender.com/recommend';
+    final String baseUrl = dotenv.env['BACKEND_URL'] ?? '';
+    if (baseUrl.isEmpty) return [];
+
+    final String backendUrl =
+        baseUrl.endsWith('/recommend') ? baseUrl : '$baseUrl/recommend';
 
     try {
       final response = await http.post(

@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:wiz_player/common/widgets/add_to_playlist_button.dart';
 import 'package:wiz_player/common/widgets/favorite_button.dart';
 import 'package:wiz_player/core/config/theme/app_colors.dart';
 import 'package:wiz_player/core/utils/text_utils.dart';
@@ -30,18 +31,17 @@ class _PlayerPageState extends State<PlayerPage> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final sheetBg = isDark
-        ? AppColors.darkBackground.withOpacity(0.97)
-        : AppColors.lightBackground.withOpacity(0.97);
+        ? AppColors.darkBackground.withValues(alpha: 0.97)
+        : AppColors.lightBackground.withValues(alpha: 0.97);
     final onSurface = theme.colorScheme.onSurface;
     final dividerColor = isDark ? Colors.white12 : Colors.black12;
     final subtitleColor = isDark ? Colors.white54 : Colors.black45;
-    final trailingColor = isDark ? Colors.white38 : Colors.black38;
     final handleColor = isDark ? Colors.white30 : Colors.black26;
     final emptyIconColor = isDark ? Colors.white30 : Colors.black26;
     final emptyTextColor = isDark ? Colors.white38 : Colors.black38;
     final tileHoverColor = isDark
         ? Colors.white10
-        : Colors.black.withOpacity(0.06);
+        : Colors.black.withValues(alpha: 0.06);
 
     showModalBottomSheet(
       context: context,
@@ -114,12 +114,12 @@ class _PlayerPageState extends State<PlayerPage> {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: AppColors.primary.withOpacity(
+                                      color: AppColors.primary.withValues(alpha: 
                                         0.18,
                                       ),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
-                                        color: AppColors.primary.withOpacity(
+                                        color: AppColors.primary.withValues(alpha: 
                                           0.4,
                                         ),
                                       ),
@@ -172,6 +172,11 @@ class _PlayerPageState extends State<PlayerPage> {
                                   itemCount: upcoming.length,
                                   itemBuilder: (ctx, i) {
                                     final song = upcoming[i];
+                                    final globalIndex =
+                                        state.currentIndex + 1 + i;
+                                    final isFirst = i == 0;
+                                    final isLast = i == upcoming.length - 1;
+
                                     return Material(
                                       color: Colors.transparent,
                                       child: ListTile(
@@ -189,7 +194,7 @@ class _PlayerPageState extends State<PlayerPage> {
                                             width: 50,
                                             height: 50,
                                             fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) =>
+                                            errorBuilder: (context, _, _) =>
                                                 Container(
                                                   width: 50,
                                                   height: 50,
@@ -222,13 +227,181 @@ class _PlayerPageState extends State<PlayerPage> {
                                             fontSize: 12,
                                           ),
                                         ),
-                                        trailing: FavoriteButton(
-                                          songId: song.id,
-                                          size: 24,
-                                          activeColor: AppColors.pink,
-                                          inactiveColor: isDark
-                                              ? Colors.white60
-                                              : Colors.black,
+                                        trailing: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            FavoriteButton(
+                                              songId: song.id,
+                                              size: 22,
+                                              activeColor: AppColors.pink,
+                                              inactiveColor: isDark
+                                                  ? Colors.white60
+                                                  : Colors.black,
+                                            ),
+                                            PopupMenuButton<String>(
+                                              icon: Icon(
+                                                Icons.more_vert_rounded,
+                                                color: isDark
+                                                    ? Colors.white60
+                                                    : Colors.black54,
+                                                size: 22,
+                                              ),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(16),
+                                              ),
+                                              color: isDark
+                                                  ? const Color(0xFF222222)
+                                                  : Colors.white,
+                                              onSelected: (action) {
+                                                switch (action) {
+                                                  case 'play_next':
+                                                    playerBloc.add(
+                                                      PlayNextInQueue(
+                                                        globalIndex,
+                                                      ),
+                                                    );
+                                                    break;
+                                                  case 'move_up':
+                                                    playerBloc.add(
+                                                      MoveQueueItemUp(
+                                                        globalIndex,
+                                                      ),
+                                                    );
+                                                    break;
+                                                  case 'move_down':
+                                                    playerBloc.add(
+                                                      MoveQueueItemDown(
+                                                        globalIndex,
+                                                      ),
+                                                    );
+                                                    break;
+                                                  case 'add_to_playlist':
+                                                    AddToPlaylistButton.showSheet(
+                                                      context,
+                                                      song.id,
+                                                    );
+                                                    break;
+                                                  case 'remove':
+                                                    playerBloc.add(
+                                                      RemoveFromQueue(
+                                                        globalIndex,
+                                                      ),
+                                                    );
+                                                    break;
+                                                }
+                                              },
+                                              itemBuilder: (context) => [
+                                                if (!isFirst)
+                                                  const PopupMenuItem(
+                                                    value: 'play_next',
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons.playlist_play_rounded,
+                                                          size: 18,
+                                                          color: AppColors.primary,
+                                                        ),
+                                                        SizedBox(width: 10),
+                                                        Text(
+                                                          'Play next (move to top)',
+                                                          style: TextStyle(
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                if (!isFirst)
+                                                  const PopupMenuItem(
+                                                    value: 'move_up',
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons.arrow_upward_rounded,
+                                                          size: 18,
+                                                        ),
+                                                        SizedBox(width: 10),
+                                                        Text(
+                                                          'Move up',
+                                                          style: TextStyle(
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                if (!isLast)
+                                                  const PopupMenuItem(
+                                                    value: 'move_down',
+                                                    child: Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons.arrow_downward_rounded,
+                                                          size: 18,
+                                                        ),
+                                                        SizedBox(width: 10),
+                                                        Text(
+                                                          'Move down',
+                                                          style: TextStyle(
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                const PopupMenuItem(
+                                                  value: 'add_to_playlist',
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.playlist_add_rounded,
+                                                        size: 18,
+                                                        color: AppColors.primary,
+                                                      ),
+                                                      SizedBox(width: 10),
+                                                      Text(
+                                                        'Add to playlist',
+                                                        style: TextStyle(
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                const PopupMenuItem(
+                                                  value: 'remove',
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.delete_outline_rounded,
+                                                        size: 18,
+                                                        color: AppColors.pink,
+                                                      ),
+                                                      SizedBox(width: 10),
+                                                      Text(
+                                                        'Remove from queue',
+                                                        style: TextStyle(
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: AppColors.pink,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                         onTap: () {
                                           final globalIndex =
@@ -358,7 +531,7 @@ class _PlayerPageState extends State<PlayerPage> {
               Image.network(song.imageUrl, fit: BoxFit.cover),
               BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-                child: Container(color: Colors.black.withOpacity(0.4)),
+                child: Container(color: Colors.black.withValues(alpha: 0.4)),
               ),
 
               // ── Back button ──────────────────────────────────────────
@@ -373,6 +546,24 @@ class _PlayerPageState extends State<PlayerPage> {
                       size: 28,
                     ),
                     onPressed: () => Navigator.pop(context),
+                  ),
+                ),
+              ),
+
+              // ── Add to playlist button (Top Right) ────────────────────
+              Positioned(
+                top: 10,
+                right: 10,
+                child: SafeArea(
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.playlist_add_rounded,
+                      color: AppColors.white,
+                      size: 28,
+                    ),
+                    onPressed: () {
+                      AddToPlaylistButton.showSheet(context, song.id);
+                    },
                   ),
                 ),
               ),
@@ -439,27 +630,35 @@ class _PlayerPageState extends State<PlayerPage> {
                         ),
                       ),
 
+                      const SizedBox(height: 10),
+
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // ♥ Favourite — left of Previous
-                          FavoriteButton(
-                            songId: song.id,
-                            size: 28,
-                            activeColor: AppColors.pink,
-                            inactiveColor: isDark
-                                ? Colors.white60
-                                : Colors.black,
+                          // ── Left controls ────────────────────────────────────
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                FavoriteButton(
+                                  songId: song.id,
+                                  size: 28,
+                                  activeColor: AppColors.pink,
+                                  inactiveColor: isDark
+                                      ? Colors.white60
+                                      : Colors.black,
+                                ),
+                                IconButton(
+                                  iconSize: 36,
+                                  onPressed: () {
+                                    context.read<PlayerBloc>().add(PlayPrevious());
+                                  },
+                                  icon: const Icon(Icons.skip_previous),
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(width: 20),
-                          IconButton(
-                            iconSize: 40,
-                            onPressed: () {
-                              context.read<PlayerBloc>().add(PlayPrevious());
-                            },
-                            icon: const Icon(Icons.skip_previous),
-                          ),
-                          const SizedBox(width: 20),
+
+                          // ── Strictly Centered Play/Pause Button ──────────────
                           IconButton(
                             iconSize: 64,
                             onPressed: () {
@@ -471,24 +670,82 @@ class _PlayerPageState extends State<PlayerPage> {
                                   : Icons.play_circle_fill,
                             ),
                           ),
-                          const SizedBox(width: 20),
-                          IconButton(
-                            iconSize: 40,
-                            onPressed: () {
-                              context.read<PlayerBloc>().add(PlayNext());
-                            },
-                            icon: const Icon(Icons.skip_next),
-                          ),
-                          // ☰ Queue — right of Next
-                          const SizedBox(width: 20),
-                          IconButton(
-                            iconSize: 28,
-                            onPressed: () => _showQueueSheet(
-                              context,
-                              state.queue,
-                              state.currentIndex,
+
+                          // ── Right controls ───────────────────────────────────
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                IconButton(
+                                  iconSize: 36,
+                                  onPressed: () {
+                                    context.read<PlayerBloc>().add(PlayNext());
+                                  },
+                                  icon: const Icon(Icons.skip_next),
+                                ),
+                                IconButton(
+                                  iconSize: 28,
+                                  onPressed: () => _showQueueSheet(
+                                    context,
+                                    state.queue,
+                                    state.currentIndex,
+                                  ),
+                                  icon: const Icon(Icons.queue_music_rounded),
+                                ),
+                              ],
                             ),
-                            icon: const Icon(Icons.queue_music_rounded),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      // ── Secondary controls (Shuffle & Repeat) ─────────────────
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // 🔀 Shuffle Button
+                          IconButton(
+                            iconSize: 26,
+                            onPressed: () {
+                              context.read<PlayerBloc>().add(ToggleShuffle());
+                            },
+                            icon: Icon(
+                              Icons.shuffle_rounded,
+                              color: state.isShuffle
+                                  ? AppColors.primary
+                                  : isDark
+                                      ? Colors.white38
+                                      : Colors.black38,
+                            ),
+                            tooltip: state.isShuffle
+                                ? 'Shuffle ON'
+                                : 'Shuffle OFF',
+                          ),
+
+                          const SizedBox(width: 40),
+
+                          // 🔁 Repeat Button
+                          IconButton(
+                            iconSize: 26,
+                            onPressed: () {
+                              context.read<PlayerBloc>().add(ToggleRepeat());
+                            },
+                            icon: Icon(
+                              state.repeatMode == PlayerRepeatMode.one
+                                  ? Icons.repeat_one_rounded
+                                  : Icons.repeat_rounded,
+                              color: state.repeatMode != PlayerRepeatMode.off
+                                  ? AppColors.primary
+                                  : isDark
+                                      ? Colors.white38
+                                      : Colors.black38,
+                            ),
+                            tooltip: switch (state.repeatMode) {
+                              PlayerRepeatMode.off => 'Repeat OFF',
+                              PlayerRepeatMode.all => 'Repeat All',
+                              PlayerRepeatMode.one => 'Repeat One',
+                            },
                           ),
                         ],
                       ),

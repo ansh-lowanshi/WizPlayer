@@ -75,8 +75,8 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
                     filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
                     child: Container(
                       color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.black.withOpacity(0.5)
-                          : Colors.white.withOpacity(0.5),
+                          ? Colors.black.withValues(alpha: 0.5)
+                          : Colors.white.withValues(alpha: 0.5),
                     ),
                   ),
 

@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
+/// Diagnostic page for inspecting raw global search API endpoints.
 class SearchAllDebugPage extends StatefulWidget {
   const SearchAllDebugPage({super.key});
 
@@ -20,6 +22,12 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
   List albums = [];
   List artists = [];
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   Future<void> searchAll(String query) async {
     setState(() {
       isLoading = true;
@@ -30,10 +38,9 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
     });
 
     try {
-      final baseUrl = dotenv.env['MUSIC_API_BASE_URL'] ?? 'https://saavn.sumit.co';
-      final uri = Uri.parse(
-        '$baseUrl/api/search?query=$query',
-      );
+      final baseUrl =
+          dotenv.env['MUSIC_API_BASE_URL'] ?? 'https://saavn.sumit.co';
+      final uri = Uri.parse('$baseUrl/api/search?query=$query');
 
       final response = await http.get(uri);
 
@@ -43,8 +50,9 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
 
       final decoded = jsonDecode(response.body);
 
-      print("FULL RESPONSE:");
-      print(decoded);
+      if (kDebugMode) {
+        debugPrint("FULL RESPONSE: $decoded");
+      }
 
       final data = decoded['data'];
 
@@ -64,7 +72,7 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
   }
 
   Widget buildSection(String title, List items) {
-    if (items.isEmpty) return const SizedBox();
+    if (items.isEmpty) return const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +95,7 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
             title: Text(name),
             subtitle: Text("ID: $id"),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -115,10 +123,7 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
               ),
             ),
           ),
-
-          if (isLoading)
-            const Center(child: CircularProgressIndicator()),
-
+          if (isLoading) const Center(child: CircularProgressIndicator()),
           if (error != null)
             Padding(
               padding: const EdgeInsets.all(12),
@@ -127,7 +132,6 @@ class _SearchAllDebugPageState extends State<SearchAllDebugPage> {
                 style: const TextStyle(color: Colors.red),
               ),
             ),
-
           if (!isLoading && error == null)
             Expanded(
               child: ListView(

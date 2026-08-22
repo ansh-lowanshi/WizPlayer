@@ -13,13 +13,13 @@ class Button extends StatelessWidget {
       onPressed: () {
         AppNavigation.pushReplacement(context, page);
       },
-      child: Text(lable, style: TextStyle(fontSize: 20)),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.lightBackground,
         elevation: 6,
         padding: EdgeInsets.fromLTRB(20, 10, 20, 10),
       ),
+      child: Text(lable, style: TextStyle(fontSize: 20)),
     );
   }
 }

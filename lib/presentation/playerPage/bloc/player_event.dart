@@ -17,7 +17,34 @@ class LoadPlaylist extends PlayerEvent {
 
 class PlayPause extends PlayerEvent {}
 
-class PlayNext extends PlayerEvent {}
+class PlayNext extends PlayerEvent {
+  final bool isAutoCompletion;
+  PlayNext({this.isAutoCompletion = false});
+}
 
 class PlayPrevious extends PlayerEvent {}
+
+class RemoveFromQueue extends PlayerEvent {
+  final int index;
+  RemoveFromQueue(this.index);
+}
+
+class PlayNextInQueue extends PlayerEvent {
+  final int index;
+  PlayNextInQueue(this.index);
+}
+
+class MoveQueueItemUp extends PlayerEvent {
+  final int index;
+  MoveQueueItemUp(this.index);
+}
+
+class MoveQueueItemDown extends PlayerEvent {
+  final int index;
+  MoveQueueItemDown(this.index);
+}
+
+class ToggleShuffle extends PlayerEvent {}
+
+class ToggleRepeat extends PlayerEvent {}
 

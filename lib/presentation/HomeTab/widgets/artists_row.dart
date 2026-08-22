@@ -156,7 +156,7 @@ class _ArtistsRowState extends State<ArtistsRow> {
                       gradient: LinearGradient(
                         colors: [
                           ringColor,
-                          ringColor.withOpacity(0.4),
+                          ringColor.withValues(alpha: 0.4),
                         ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -169,8 +169,8 @@ class _ArtistsRowState extends State<ArtistsRow> {
                         width: 67,
                         height: 67,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: ringColor.withOpacity(0.2),
+                        errorBuilder: (context, _, _) => Container(
+                          color: ringColor.withValues(alpha: 0.2),
                           child: Center(
                             child: Text(
                               artist.name.isNotEmpty
@@ -227,8 +227,8 @@ class _EmptyArtists extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: isDark
-            ? AppColors.darkgrey.withOpacity(0.5)
-            : AppColors.grey.withOpacity(0.15),
+            ? AppColors.darkgrey.withValues(alpha: 0.5)
+            : AppColors.grey.withValues(alpha: 0.15),
       ),
       child: Center(
         child: Column(
@@ -236,7 +236,7 @@ class _EmptyArtists extends StatelessWidget {
           children: [
             Icon(
               Icons.person_outline_rounded,
-              color: AppColors.primary.withOpacity(0.5),
+              color: AppColors.primary.withValues(alpha: 0.5),
               size: 32,
             ),
             const SizedBox(height: 6),

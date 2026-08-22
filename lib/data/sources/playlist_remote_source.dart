@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:wiz_player/data/model/playlist_detail_model.dart';
 
 class PlaylistRemoteSource {
-  static final String _baseUrl = dotenv.env['MUSIC_API_BASE_URL'] ?? 'https://saavn.sumit.co';
+  static final String _baseUrl = dotenv.env['MUSIC_API_BASE_URL'] ?? '';
 
   Future<List<dynamic>> searchPlaylist(String query, {int? limit}) async {
     final finalLimit = 10;

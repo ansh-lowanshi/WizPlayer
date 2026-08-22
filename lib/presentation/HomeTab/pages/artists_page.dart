@@ -114,7 +114,7 @@ class _ArtistsPageState extends State<ArtistsPage> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: LinearGradient(
-                                colors: [ringColor, ringColor.withOpacity(0.3)],
+                                colors: [ringColor, ringColor.withValues(alpha: 0.3)],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),
@@ -126,9 +126,9 @@ class _ArtistsPageState extends State<ArtistsPage> {
                                 width: 88,
                                 height: 88,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Container(
+                                errorBuilder: (context, _, _) => Container(
                                   width: 88, height: 88,
-                                  color: ringColor.withOpacity(0.2),
+                                  color: ringColor.withValues(alpha: 0.2),
                                   child: Center(
                                     child: Text(
                                       artist.name.isNotEmpty ? artist.name[0].toUpperCase() : '?',

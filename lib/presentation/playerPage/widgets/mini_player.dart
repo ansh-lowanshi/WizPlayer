@@ -10,7 +10,6 @@ import 'package:wiz_player/presentation/playerPage/bloc/player_state.dart';
 import 'package:wiz_player/presentation/playerPage/pages/player_page.dart';
 import 'dart:ui';
 
-
 class MiniPlayer extends StatelessWidget {
   const MiniPlayer({super.key});
 
@@ -54,8 +53,8 @@ class MiniPlayer extends StatelessWidget {
                       filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                       child: Container(
                         color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.black.withOpacity(0.2)
-                            : Colors.white.withOpacity(0.2),
+                            ? Colors.black.withValues(alpha: 0.2)
+                            : Colors.white.withValues(alpha: 0.2),
                       ),
                     ),
                     Padding(
@@ -126,7 +125,6 @@ class MiniPlayer extends StatelessWidget {
                                 ),
                               ),
                             ],
-
                           ),
 
                           const SizedBox(height: 5),

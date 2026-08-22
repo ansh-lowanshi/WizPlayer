@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wiz_player/common/appnavigation/app_navigation.dart';
 import 'package:wiz_player/core/config/theme/app_colors.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_bloc.dart';
-import 'package:wiz_player/core/config/theme/bloc/theme_event.dart';
+
 import 'package:wiz_player/presentation/FavouriteTab/pages/favouritepage.dart';
 import 'package:wiz_player/presentation/HomeTab/pages/hometabpage.dart';
 import 'package:wiz_player/presentation/PlaylistTab/pages/playlistpage.dart';
@@ -29,8 +26,6 @@ class _HomePageState extends State<HomePage> {
     PlaylistPage(),
     SettingsPage(),
   ];
-
-  static const _tabTitles = ['Home', 'Favourites', 'Playlists', 'Settings'];
 
   @override
   Widget build(BuildContext context) {
@@ -181,32 +176,6 @@ class _HomePageState extends State<HomePage> {
                 //     ),
                 //   ),
                 // ),
-                const SizedBox(width: 8),
-
-                // ── Theme toggle ──────────────────────────────────────
-                GestureDetector(
-                  onTap: () => context.read<ThemeBloc>().add(ToggleTheme()),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.primary.withValues(alpha: 0.15)
-                          : AppColors.primary.withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
-                        width: 1,
-                      ),
-                    ),
-                    child: Icon(
-                      isDark ? Icons.wb_sunny_rounded : Icons.nightlight_round,
-                      color: AppColors.primary,
-                      size: 18,
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
